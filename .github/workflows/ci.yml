@@ -80,6 +80,9 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v6
 
+      - name: Select Xcode
+        uses: ./.github/actions/select-xcode
+
       - name: Setup Vite+
         uses: voidzero-dev/setup-vp@v1
         with:

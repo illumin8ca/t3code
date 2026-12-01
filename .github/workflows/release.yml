@@ -353,6 +353,10 @@ jobs:
           ref: ${{ needs.preflight.outputs.ref }}
           fetch-depth: 0
 
+      - name: Select Xcode
+        if: matrix.platform == 'mac'
+        uses: ./.github/actions/select-xcode
+
       - name: Setup Vite+
         uses: voidzero-dev/setup-vp@v1
         with:

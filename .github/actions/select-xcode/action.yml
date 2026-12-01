@@ -1,0 +1,22 @@
+name: Select Xcode
+description: >-
+  Point DEVELOPER_DIR at /Applications/Xcode.app when the active developer
+  directory is the Command Line Tools. The self-hosted Mac mini has its
+  xcode-select set to the CLT, which has no sourcekitd (SwiftLint crashes) and
+  no xcodebuild. GitHub-hosted macOS images already select Xcode, so there this
+  is a no-op.
+runs:
+  using: composite
+  steps:
+    - name: Select Xcode developer directory
+      shell: bash
+      run: |
+        set -euo pipefail
+        active="$(xcode-select -p)"
+        xcode_dev=/Applications/Xcode.app/Contents/Developer
+        if [[ "$active" == /Library/Developer/CommandLineTools* && -d "$xcode_dev" ]]; then
+          echo "DEVELOPER_DIR=$xcode_dev" >> "$GITHUB_ENV"
+          echo "Active developer dir is $active; using $xcode_dev"
+        else
+          echo "Using active developer dir $active"
+        fi
