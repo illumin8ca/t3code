@@ -17,7 +17,7 @@ concurrency:
 jobs:
   deploy_relay:
     name: Deploy production relay
-    runs-on: boat-large
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     environment:
       name: production

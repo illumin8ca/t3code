@@ -80,7 +80,7 @@ jobs:
   android:
     name: Android phone, 7-inch tablet, and 10-inch tablet
     if: inputs.platform == 'all' || inputs.platform == 'android'
-    runs-on: boat-large
+    runs-on: ubuntu-24.04
     timeout-minutes: 60
     env:
       T3_SHOWCASE_ANDROID_ABI: x86_64

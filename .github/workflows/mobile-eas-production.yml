@@ -33,7 +33,7 @@ on:
 jobs:
   production:
     name: EAS Production ${{ inputs.mode }}
-    runs-on: boat-large
+    runs-on: ubuntu-24.04
     permissions:
       contents: read
     env:

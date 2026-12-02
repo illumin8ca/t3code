@@ -9,7 +9,7 @@ on:
 jobs:
   check:
     name: Check
-    runs-on: boat-large
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - name: Checkout
@@ -42,7 +42,7 @@ jobs:
 
   test:
     name: Test
-    runs-on: boat-large
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - name: Checkout
@@ -140,7 +140,7 @@ jobs:
 
   release_smoke:
     name: Release Smoke
-    runs-on: boat-large
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - name: Checkout
